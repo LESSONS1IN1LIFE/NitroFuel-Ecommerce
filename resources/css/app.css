@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --color-nitro-dark: #050505;
+        --color-nitro-light: #121212;
+        --color-nitro-gray: #1E1E1E;
+        --color-nitro-accent: #B8FF2C;
+        --color-nitro-accent-hover: #D4FF78;
+        --color-nitro-text: #F8FAFC;
+        --color-nitro-text-muted: #94A3B8;
+        --nitro-glow: 0 0 20px rgba(184, 255, 44, 0.4);
+    }
+    
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--color-nitro-dark);
+        color: var(--color-nitro-text);
+    }
+}
+
+@layer components {
+    .nitro-btn-primary {
+        @apply relative overflow-hidden bg-nitro-accent text-black font-black uppercase tracking-widest px-8 py-4 rounded-lg 
+        transition-all duration-500 hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(184,255,44,0.2)];
+    }
+    
+    .nitro-btn-primary::after {
+        content: '';
+        @apply absolute inset-0 bg-white opacity-0 transition-opacity duration-300;
+        pointer-events: none;
+    }
+    
+    .nitro-btn-primary:hover::after {
+        @apply opacity-20;
+    }
+
+    /* Fixed nitro-card: using standard CSS for complex hover states to avoid PostCSS conflicts */
+    .nitro-card {
+        @apply bg-nitro-light border border-white/5 rounded-2xl overflow-hidden transition-all duration-700;
+    }
+    
+    .nitro-card:hover {
+        border-color: rgba(184, 255, 44, 0.3);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    
+    .glow-text {
+        text-shadow: 0 0 20px rgba(184, 255, 44, 0.5);
+    }
+    
+    .reveal {
+        @apply opacity-0 transition-all duration-1000 ease-out;
+        transform: translateY(3rem);
+    }
+    
+    .reveal.active {
+        @apply opacity-100;
+        transform: translateY(0);
+    }
+}
+
+/* Custom High-End Animations */
+@keyframes pulse-slow {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.1); }
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+    animation: float 6s infinite ease-in-out;
+}
+
+.nitro-gradient-overlay {
+    background: linear-gradient(180deg, rgba(5,5,5,0) 0%, rgba(5,5,5,0.8) 100%);
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(184,255,44,0.05) 50%, rgba(0,0,0,0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scanline {
+    0% { bottom: 100%; }
+    100% { bottom: -100px; }
+}
